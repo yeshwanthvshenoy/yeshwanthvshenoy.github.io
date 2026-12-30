@@ -4,7 +4,7 @@
   --bg-surface:   #0B1220;
   --bg-elevated:  #101929;
 
-  --border:        rgba(255, 255, 255, 0.06);
+  --border:        rgba(255, 255, 255, 0.09);
   --border-accent: rgba(99, 102, 241, 0.35);
 
   --indigo:       #6366F1;
@@ -13,8 +13,8 @@
   --cyan:         #22D3EE;
 
   --text:         #F1F5F9;
-  --text-sub:     #94A3B8;
-  --text-muted:   #4B5563;
+  --text-sub:     #AEBACD;
+  --text-muted:   #8592A8;
 
   --gradient:      linear-gradient(135deg, #6366F1, #22D3EE);
   --gradient-text: linear-gradient(135deg, #818CF8 0%, #22D3EE 100%);
@@ -66,12 +66,12 @@ img { display: block; max-width: 100%; }
 }
 
 /* ── Scroll animations ─────────────────────────────────── */
-[data-animate] {
+.js [data-animate] {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
-[data-animate].in-view {
+.js [data-animate].in-view {
   opacity: 1;
   transform: none;
 }
@@ -340,15 +340,12 @@ img { display: block; max-width: 100%; }
 }
 .name-line { display: block; }
 
-/* Typed */
-.hero-typed-wrap {
+.hero-focus {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13px;
   color: var(--indigo-light);
-  margin-bottom: 22px;
-  min-height: 22px;
+  margin-bottom: 20px;
 }
-.hero-typed-wrap .typed-cursor { color: var(--indigo-light); }
 
 .hero-desc {
   font-size: 15px;
@@ -874,41 +871,9 @@ img { display: block; max-width: 100%; }
 .sk-text  { height: 12px; width: 100%; }
 .sk-footer{ height: 12px; width: 50%; margin-top: 6px; }
 
-/* Empty state */
-.blog-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 72px 32px;
-  text-align: center;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin-bottom: 32px;
-}
-.blog-empty-icon {
-  width: 48px;
-  height: 48px;
-  background: var(--indigo-dim);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--indigo-light);
-}
-.blog-empty-icon svg { width: 22px; height: 22px; }
-.blog-empty-title {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--text-sub);
-  letter-spacing: -0.3px;
-}
-
 /* CTA row */
 .blog-cta { display: flex; }
+[hidden] { display: none !important; }
 
 /* ── Footer ────────────────────────────────────────────── */
 .footer {
@@ -966,4 +931,48 @@ img { display: block; max-width: 100%; }
   .btn { width: 100%; justify-content: center; }
   .stats-grid { flex-wrap: wrap; gap: 24px; }
   .stat-sep { display: none; }
+}
+
+/* ── Readability ───────────────────────────────────────── */
+section[id] { scroll-margin-top: var(--nav-h); }
+.hero .hero-container { width: 100%; }
+.nav-link    { font-size: 13px; color: var(--text-sub); }
+.btn-resume  { font-size: 12px; }
+.hero-badge  { font-size: 12px; }
+.hero-desc   { font-size: 17px; }
+.social-pill { width: 40px; height: 40px; color: var(--text-sub); }
+.social-pill svg { width: 17px; height: 17px; }
+.stat-label  { font-size: 11px; color: var(--text-sub); text-align: center; }
+.section-eyebrow  { font-size: 12px; }
+.skill-card-title { font-size: 16px; }
+.skill-tag { font-size: 12px; }
+.skill-tag.secondary { color: var(--text-sub); background: rgba(255, 255, 255, 0.05); }
+.timeline-company { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+.timeline-dates   { font-size: 12px; }
+.timeline-role    { font-size: 20px; }
+.tl-tag { font-size: 11px; }
+.timeline-bullets li { font-size: 15px; }
+.timeline-bullets strong { color: var(--text); font-weight: 600; }
+.contact-label { font-size: 11px; }
+.contact-value { font-size: 14px; }
+.footer-text   { font-size: 13px; }
+
+/* Contact reads as a closing call to action */
+.section-contact { text-align: center; border-top: 1px solid var(--border); }
+.section-contact .section-header,
+.section-contact .contact-grid { margin-left: auto; margin-right: auto; }
+.section-contact .contact-grid { text-align: left; max-width: 720px; }
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+@media (max-width: 768px) {
+  .hero-container { padding-top: 32px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .hero-focus { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-animate] { opacity: 1; transform: none; transition: none; }
 }

@@ -15,7 +15,7 @@ const sectionObserver = new IntersectionObserver((entries) => {
       if (active) active.classList.add('active');
     }
   });
-}, { threshold: 0.35 });
+}, { rootMargin: '-40% 0px -55% 0px' });
 
 sections.forEach(s => sectionObserver.observe(s));
 
@@ -39,6 +39,7 @@ const mobileOverlay = document.getElementById('mobileOverlay');
 hamburger.addEventListener('click', () => {
   const open = mobileOverlay.classList.toggle('open');
   hamburger.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', open);
   document.body.style.overflow = open ? 'hidden' : '';
 });
 
@@ -46,14 +47,15 @@ mobileOverlay.querySelectorAll('.mobile-link').forEach(link => {
   link.addEventListener('click', () => {
     mobileOverlay.classList.remove('open');
     hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
   });
 });
 
 // Engineering Insights — fetch from Medium RSS via rss2json
 async function loadBlog() {
-  const grid  = document.getElementById('blog-grid');
-  const empty = document.getElementById('blog-empty');
+  // The section stays hidden unless the feed returns at least one article.
+  const grid = document.getElementById('blog-grid');
   if (!grid) return;
 
   try {
@@ -62,27 +64,20 @@ async function loadBlog() {
 
     const res  = await fetch(
       'https://api.rss2json.com/v1/api.json?rss_url=' +
-      encodeURIComponent('https://medium.com/feed/@yeshwanthvshenoy') +
-      '&count=6',
+      encodeURIComponent('https://medium.com/feed/@yeshwanthvshenoy'),
       { signal: controller.signal }
     );
     clearTimeout(tid);
 
     const data = await res.json();
 
-    if (data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) {
-      showEmpty();
-      return;
-    }
+    if (data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) return;
 
-    renderArticles(data.items);
+    renderArticles(data.items.slice(0, 6));
+    document.getElementById('insights').hidden = false;
+    document.querySelectorAll('[data-insights]').forEach(el => { el.hidden = false; });
   } catch (_) {
-    showEmpty();
-  }
-
-  function showEmpty() {
-    grid.style.display  = 'none';
-    empty.style.display = 'flex';
+    // Feed unavailable: leave the section hidden.
   }
 
   function renderArticles(items) {
@@ -127,19 +122,3 @@ async function loadBlog() {
 }
 
 loadBlog();
-
-// Typed.js
-new Typed('#typed', {
-  strings: [
-    'Staff Software Engineer',
-    'Platform Engineering',
-    'Developer Experience',
-    'Distributed Systems',
-    'Cloud Native SaaS',
-  ],
-  typeSpeed: 75,
-  backSpeed: 45,
-  backDelay: 2200,
-  loop: true,
-  cursorChar: '|',
-});
