@@ -15,7 +15,7 @@ const sectionObserver = new IntersectionObserver((entries) => {
       if (active) active.classList.add('active');
     }
   });
-}, { threshold: 0.35 });
+}, { rootMargin: '-45% 0px -45% 0px' });
 
 sections.forEach(s => sectionObserver.observe(s));
 
@@ -39,6 +39,7 @@ const mobileOverlay = document.getElementById('mobileOverlay');
 hamburger.addEventListener('click', () => {
   const open = mobileOverlay.classList.toggle('open');
   hamburger.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', open);
   document.body.style.overflow = open ? 'hidden' : '';
 });
 
@@ -46,14 +47,14 @@ mobileOverlay.querySelectorAll('.mobile-link').forEach(link => {
   link.addEventListener('click', () => {
     mobileOverlay.classList.remove('open');
     hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', false);
     document.body.style.overflow = '';
   });
 });
 
 // Engineering Insights — fetch from Medium RSS via rss2json
 async function loadBlog() {
-  const grid  = document.getElementById('blog-grid');
-  const empty = document.getElementById('blog-empty');
+  const grid = document.getElementById('blog-grid');
   if (!grid) return;
 
   try {
@@ -71,18 +72,13 @@ async function loadBlog() {
     const data = await res.json();
 
     if (data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) {
-      showEmpty();
       return;
     }
 
     renderArticles(data.items);
+    document.querySelectorAll('[data-insights]').forEach(el => { el.hidden = false; });
   } catch (_) {
-    showEmpty();
-  }
-
-  function showEmpty() {
-    grid.style.display  = 'none';
-    empty.style.display = 'flex';
+    // Feed unavailable: leave the section hidden
   }
 
   function renderArticles(items) {
@@ -127,19 +123,3 @@ async function loadBlog() {
 }
 
 loadBlog();
-
-// Typed.js
-new Typed('#typed', {
-  strings: [
-    'Staff Software Engineer',
-    'Platform Engineering',
-    'Developer Experience',
-    'Distributed Systems',
-    'Cloud Native SaaS',
-  ],
-  typeSpeed: 75,
-  backSpeed: 45,
-  backDelay: 2200,
-  loop: true,
-  cursorChar: '|',
-});
