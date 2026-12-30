@@ -1,0 +1,4 @@
+# Keep internal notes off the published site
+exclude:
+  - docs
+  - README.md
